@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link href="stylesh.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", Arial, Helvetica, sans-serif;
+      background-color: rgb(225, 241, 219);
+    }
+    h1, h2 {
+      text-align: center;
+      font-size: 16px;
+      background-color: rgb(200, 191, 253);
+      width: 100%;
+      padding: 20px 5px;
+    }
+    .explanation {
+      text-align: center;
+      font-size: 11px;
+      padding: 10px;
+    }
+    .link {
+      text-align: center;
+      color: blue;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .material-symbols-outlined {
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    ul { list-style-type: none; }
+    .navigation {
+      background: linear-gradient(23deg, rgb(27,26,26), rgb(10,8,8), rgb(61,61,92));
+      transition: max-height 0.9 ease, opacity 0;
+      width: 30%;
+      border-radius: 2%;
+      padding-top: 6px;
+      display: none;
+      position: fixed;
+      top: 45px;
+      left: 6px;
+    }
+    .show { display: block; max-height: 87%; opacity: 1; }
+    .linc {
+      margin-bottom: 25px;
+      color: white;
+      border-bottom: 1px solid rgb(177,170,170);
+      cursor: pointer;
+    }
+    .image {
+      border-radius: 50%;
+      position: fixed;
+      top: 24px;
+      right: 12px;
+      border: 2px solid white;
+    }
+    .view-image {
+      display: none;
+      position: fixed;
+      top: 15%;
+      left: 15%;
+    }
+    .image-button {
+      background-color: blue;
+      color: white;
+      position: fixed;
+      top: 10%;
+      right: 12px;
+      border: none;
+      border-radius: 9%;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    main {
+      padding: 15px;
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    main.hidden { opacity: 0; visibility: hidden; }
+
+    /* ===== Modern Comment Section ===== */
+    #comments {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 700px;
+      margin: 40px auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    #comments h3 {
+      color: #333;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    #username, #commentText {
+      width: 90%;
+      padding: 10px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      transition: 0.3s;
+    }
+    #username:focus, #commentText:focus {
+      border-color: #7b5cf0;
+      box-shadow: 0 0 3px rgba(123,92,240,0.5);
+    }
+    #postComment {
+      background: linear-gradient(90deg, #7b5cf0, #4c91ff);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #postComment:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #4c91ff, #7b5cf0);
+    }
+
+    #commentList {
+      margin-top: 15px;
+      text-align: left;
+    }
+    .comment {
+      background: #f7f7f7;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .comment .name {
+      font-weight: 600;
+      font-size: 13px;
+      color: #333;
+    }
+    .comment .text {
+      margin-top: 5px;
+      font-size: 13px;
+      color: #555;
+    }
+    .comment button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      margin-right: 8px;
+    }
+    .delete-btn { color: red; }
+    .like-btn { color: #ff6b81; }
+    .reply-btn { color: #555; }
+
+    .reply-box {
+      margin-top: 8px;
+      padding-left: 20px;
+    }
+    .reply {
+      background: #eee;
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 5px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Trading Blog</h1>
+    <div id="menu" class="menu"><span class="material-symbols-outlined">menu</span></div>
+    <img width="50px" height="50px" src="Image.jpg" alt="my profile picture" class="image" id="image">
+    <div class="view-image" id="view-image">
+      <img src="Image.jpg" width="90%" height="70%">
+    </div>
+    <button class="image-button" id="image-button">View Profile</button>
+    <nav class="navigation">
+      <ul>
+        <li class="linc">Backtesting</li>
+        <li class="linc">Beginner Tips</li>
+        <li class="linc">Trading Sessions</li>
+        <li class="linc">Trading News</li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <p class="explanation">
+      In this site you will be able to interact and see all steps I took to come up with my trading plans
+      that literally made me profitable. I hope you will enjoy here.<br>
+      Remember this service is given for free let no one try to sell to you my blogs.
+    </p>
+    <h2 class="sub">Benson's PDF showing every step in his trading strategy</h2>
+    <div class="link" onclick="window.location.href='file.pdf'"><b>CLICK HERE TO VIEW THE BLOG</b></div>
+
+    <!-- Comment Section -->
+    <div id="comments">
+      <h3>You can comment here if you found this site helpful 💬</h3>
+      <input type="text" id="username" placeholder="Enter your name" /><br>
+      <textarea id="commentText" rows="3" placeholder="Write your comment..."></textarea><br>
+      <button id="postComment">Post Comment</button>
+      <div id="commentList"></div>
+    </div>
+  </main>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-database-compat.js"></script>
+
+  <script>
+    // ====== YOUR FIREBASE CONFIGURATION ======
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://comments-bentec-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const usernameInput = document.getElementById("username");
+    const commentText = document.getElementById("commentText");
+    const postBtn = document.getElementById("postComment");
+    const commentList = document.getElementById("commentList");
+
+    if (localStorage.getItem("blogUser")) {
+      usernameInput.value = localStorage.getItem("blogUser");
+      usernameInput.disabled = true;
+    }
+
+    postBtn.addEventListener("click", () => {
+      const name = usernameInput.value.trim();
+      const text = commentText.value.trim();
+      if (!name || !text) return alert("Enter your name and comment!");
+      localStorage.setItem("blogUser", name);
+      usernameInput.disabled = true;
+
+      const newCommentRef = db.ref("comments").push();
+      newCommentRef.set({
+        name,
+        text,
+        likes: 0,
+        likedBy: {},
+        replies: {},
+        timestamp: Date.now()
+      });
+      commentText.value = "";
+    });
+
+    db.ref("comments").on("value", (snapshot) => {
+      commentList.innerHTML = "";
+      snapshot.forEach((child) => {
+        const data = child.val();
+        const id = child.key;
+        const div = document.createElement("div");
+        div.className = "comment";
+        div.innerHTML = `
+          <div class="name">${data.name}</div>
+          <div class="text">${data.text}</div>
+          <div>
+            <button class="like-btn" onclick="likeComment('${id}')">❤️ ${data.likes}</button>
+            <button class="reply-btn" onclick="showReplyBox('${id}')">💬 Reply</button>
+            ${data.name === localStorage.getItem("blogUser") ?
+              `<button class="delete-btn" onclick="deleteComment('${id}')">🗑 Delete</button>` : ""}
+          </div>
+          <div class="reply-box" id="replyBox-${id}"></div>
+          <div class="reply-container" id="replies-${id}"></div>
+        `;
+        commentList.prepend(div);
+
+        if (data.replies) {
+          for (let replyId in data.replies) {
+            const reply = data.replies[replyId];
+            const replyDiv = document.createElement("div");
+            replyDiv.className = "reply";
+            replyDiv.innerHTML = `
+              <div><b>${reply.name}</b>: ${reply.text}</div>
+              <button class="like-btn" onclick="likeReply('${id}','${replyId}')">❤️ ${reply.likes || 0}</button>
+              ${reply.name === localStorage.getItem("blogUser") ?
+                `<button class="delete-btn" onclick="deleteReply('${id}','${replyId}')">🗑</button>` : ""}
+            `;
+            div.querySelector(`#replies-${id}`).appendChild(replyDiv);
+          }
+        }
+      });
+    });
+
+    function likeComment(id) {
+      const user = localStorage.getItem("blogUser");
+      if (!user) return alert("Enter your name first!");
+      const ref = db.ref("comments/" + id);
+      ref.once("value").then((snap) => {
+        const data = snap.val();
+        if (data.likedBy && data.likedBy[user]) return;
+        ref.update({
+          likes: (data.likes || 0) + 1,
+          [`likedBy/${user}`]: true
+        });
+      });
+    }
+
+    function showReplyBox(id) {
+      const box = document.getElementById(`replyBox-${id}`);
+      if (box.innerHTML.trim() !== "") { box.innerHTML = ""; return; }
+      box.innerHTML = `
+        <textarea id="replyText-${id}" rows="2" placeholder="Write a reply..."></textarea><br>
+        <button onclick="postReply('${id}')">Post Reply</button>
+      `;
+    }
+
+    function postReply(id) {
+      const name = localStorage.getItem("blogUser") || usernameInput.value.trim();
+      if (!name) return alert("Enter your name first!");
+      const text = document.getElementById(`replyText-${id}`).value.trim();
+      if (!text) return;
+      localStorage.setItem("blogUser", name);
+      usernameInput.value = name;
+      usernameInput.disabled = true;
+
+      db.ref(`comments/${id}/replies`).push({
+        name,
+        text,
+        likes: 0,
+        likedBy: {},
+        timestamp: Date.now()
+      });
+      document.getElementById(`replyBox-${id}`).innerHTML = "";
+    }
+
+    function likeReply(commentId, replyId) {
+      const user = localStorage.getItem("blogUser");
+      if (!user) return alert("Enter your name first!");
+      const ref = db.ref(`comments/${commentId}/replies/${replyId}`);
+      ref.once("value").then((snap) => {
+        const data = snap.val();
+        if (data.likedBy && data.likedBy[user]) return;
+        ref.update({
+          likes: (data.likes || 0) + 1,
+          [`likedBy/${user}`]: true
+        });
+      });
+    }
+
+    function deleteComment(id) {
+      const user = localStorage.getItem("blogUser");
+      db.ref("comments/" + id).once("value").then((snap) => {
+        if (snap.val().name === user) db.ref("comments/" + id).remove();
+      });
+    }
+
+    function deleteReply(commentId, replyId) {
+      const user = localStorage.getItem("blogUser");
+      db.ref(`comments/${commentId}/replies/${replyId}`).once("value").then((snap) => {
+        if (snap.val().name === user) db.ref(`comments/${commentId}/replies/${replyId}`).remove();
+      });
+    }
+
+    // ===== Menu + Image View Toggle =====
+    const menuEl = document.querySelector(".menu");
+    const navigationEl = document.querySelector(".navigation");
+    menuEl.addEventListener("click", () => navigationEl.classList.toggle("show"));
+    const imageButton = document.querySelector(".image-button");
+    const imageView = document.querySelector(".view-image");
+    const mainEl = document.querySelector("#main-content");
+    imageButton.addEventListener("click", () => {
+      imageView.classList.toggle("shoo");
+      if (imageView.classList.contains("shoo")) {
+        document.body.style.backgroundColor = "black";
+        mainEl.classList.add("hidden");
+      } else {
+        document.body.style.backgroundColor = "rgb(225,241,219)";
+        mainEl.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
